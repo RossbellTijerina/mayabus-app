@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Parada Inteligente Cancun",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -150, "left": -40, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 120, "left": 180, "attrs": { "color": "blue" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -20, "left": 200, "attrs": { "volume": "0.5" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-20", "v150" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-30", "v300" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-10", "v200" ] ],
+    [ "lcd1:SCL", "esp:22", "yellow", [ "h-15", "v180" ] ],
+    [ "btn1:1.l", "esp:15", "blue", [ "h-20", "v-10" ] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [ "h-10", "v-100" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v20", "h-50" ] ],
+    [ "bz1:2", "esp:4", "orange", [ "v60", "h-60" ] ]
+  ],
+  "dependencies": {}
+}
